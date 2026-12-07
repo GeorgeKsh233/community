@@ -43,7 +43,7 @@ NITM-SOSC shall operate according to the following principles:
 
 ### 3.1 Co-Founders
 
-NITM-SOSC was founded by:
+NITM-SOSC was initiated by:
 
 - **Wahengbam Heramani Singh**
 - **Maverick Yumnam**
