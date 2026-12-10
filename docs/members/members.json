@@ -1,5 +1,20 @@
 [
   {
+    "name": "Wahengbam Heramani Singh",
+    "github": "your-github-username",
+    "role": "Initiator and Community Lead",
+    "track": "Core & Maintainers",
+    "year": "B.Tech CSE",
+    "tagline": "Building open-source projects and communities at NIT Manipur.",
+    "tags": [
+      "Open Source",
+      "Cybersecurity",
+      "Linux"
+    ],
+    "folder": "members/heeraOp/index.html",
+    "isTemplate": false
+  }
+  {
     "name": "Maverick Yumnam",
     "github": "maverickyumnam",
     "role": "Co-Founder & Maintainer",
