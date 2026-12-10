@@ -1,0 +1,63 @@
+[
+  {
+    "name": "Maverick Yumnam",
+    "github": "maverickyumnam",
+    "role": "Co-Founder & Maintainer",
+    "track": "Core & Maintainers",
+    "year": "B.Tech CSE",
+    "tagline": "Building open-source engineering culture at NIT Manipur — beyond learning, into building.",
+    "tags": [
+      "Open Source",
+      "Governance",
+      "Full-Stack",
+      "AI/ML"
+    ],
+    "folder": "members/maverickyumnam/index.html",
+    "isTemplate": false
+  },
+  {
+    "name": "[Your Name Here]",
+    "github": "template-frontend",
+    "role": "Starter Template — Frontend",
+    "track": "Frontend & Web",
+    "year": "Open Slot",
+    "tagline": "Copy members/_template/ into members/<your-github>/ to claim your branch on the tree!",
+    "tags": [
+      "HTML",
+      "CSS",
+      "UI"
+    ],
+    "folder": "members/_template/index.html",
+    "isTemplate": true
+  },
+  {
+    "name": "[Your Name Here]",
+    "github": "template-backend",
+    "role": "Starter Template — Backend",
+    "track": "Backend & Systems",
+    "year": "Open Slot",
+    "tagline": "APIs, databases, automation, or CLI tools — add your personal page and open your first PR.",
+    "tags": [
+      "Python",
+      "APIs",
+      "Git"
+    ],
+    "folder": "members/_template/index.html",
+    "isTemplate": true
+  },
+  {
+    "name": "[Your Name Here]",
+    "github": "template-docs-design",
+    "role": "Starter Template — Docs & UI/UX",
+    "track": "Docs & Design",
+    "year": "Open Slot",
+    "tagline": "Curiosity > experience. Wireframes, documentation, and first-time contributors start right here.",
+    "tags": [
+      "Docs",
+      "Figma",
+      "First PR"
+    ],
+    "folder": "members/_template/index.html",
+    "isTemplate": true
+  }
+]
