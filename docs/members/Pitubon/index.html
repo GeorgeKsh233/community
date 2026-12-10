@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NITM-SOSC — Digital Community Tree</title>
+  <style>
+    :root {
+      --bg: #050D15;
+      --surface: #0D1B24;
+      --surface-2: #122633;
+      --border: #1E3A2F;
+      --green: #39E549;
+      --green-dim: rgba(57, 229, 73, 0.14);
+      --green-deep: #16A34A;
+      --amber: #F59E0B;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: radial-gradient(circle at 50% -10%, #0E2920 0%, var(--bg) 52%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+    a { color: var(--green); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    header {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 28px 24px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #102B20, #050D15);
+      border: 1.5px solid var(--green);
+      display: grid;
+      place-items: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 800;
+      color: var(--green);
+      font-size: 16px;
+      box-shadow: 0 0 20px rgba(57, 229, 73, 0.18);
+    }
+    .brand h1 {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .brand p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      transition: all 0.18s ease;
+    }
+    .btn:hover {
+      border-color: var(--green);
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: var(--green);
+      color: #050D15;
+      border-color: var(--green);
+    }
+    .btn-primary:hover {
+      background: #4ef05e;
+      color: #050D15;
+    }
+
+    .hero {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 14px 24px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .hero-copy {
+      max-width: 660px;
+    }
+    .pill {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--green);
+      background: var(--green-dim);
+      border: 1px solid rgba(57, 229, 73, 0.32);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .hero h2 {
+      font-size: clamp(26px, 4vw, 38px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+    .hero h2 span { color: var(--green); }
+    .hero p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .stats {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 18px;
+      min-width: 115px;
+    }
+    .stat-num {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--green);
+      line-height: 1.1;
+    }
+    .stat-label {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .toolbar {
+      max-width: 1160px;
+      margin: 0 auto 18px;
+      padding: 0 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .view-toggle {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 4px;
+      gap: 4px;
+    }
+    .toggle-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .toggle-btn.active {
+      background: var(--green);
+      color: #050D15;
+    }
+    .filters {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .search-input {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 14px;
+      color: var(--text);
+      font-size: 13.5px;
+      min-width: 220px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--green); }
+    .filter-select {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      color: var(--text);
+      font-size: 13.5px;
+      outline: none;
+    }
+
+    main {
+      max-width: 1160px;
+      margin: 0 auto 48px;
+      padding: 0 24px;
+    }
+
+    /* Tree Stage */
+    .tree-stage {
+      background: linear-gradient(180deg, rgba(13, 27, 36, 0.92), rgba(5, 13, 21, 0.96));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      position: relative;
+      overflow-x: auto;
+    }
+    .tree-hint {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tree-svg {
+      width: 100%;
+      min-width: 760px;
+      height: auto;
+      display: block;
+    }
+    .tree-link {
+      fill: none;
+      stroke: #1E3A2F;
+      stroke-width: 2.2;
+      transition: stroke 0.2s ease, stroke-width 0.2s ease;
+    }
+    .tree-link.active {
+      stroke: var(--green);
+      stroke-width: 3;
+    }
+    .node-group { cursor: pointer; }
+    .node-card {
+      transition: transform 0.16s ease;
+    }
+    .node-group:hover .node-rect {
+      stroke: var(--green);
+      stroke-width: 2;
+    }
+
+    /* Grid View */
+    .grid-stage {
+      display: none;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 16px;
+    }
+    .member-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.18s ease, transform 0.18s ease;
+      cursor: pointer;
+    }
+    .member-card:hover {
+      border-color: var(--green);
+      transform: translateY(-2px);
+    }
+    .member-card.template {
+      border-style: dashed;
+      opacity: 0.9;
+    }
+    .card-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--green-dim);
+      border: 1.5px solid var(--green);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: var(--green);
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+    .avatar.template {
+      border-color: var(--amber);
+      color: var(--amber);
+      background: rgba(245, 158, 11, 0.12);
+    }
+    .member-name { font-weight: 700; font-size: 15.5px; }
+    .member-handle {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .member-role {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--green);
+    }
+    .member-tagline {
+      font-size: 13.5px;
+      color: #CBD5E1;
+      flex: 1;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tag {
+      font-size: 11.5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #CBD5E1;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 8, 14, 0.78);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--green);
+      border-radius: 16px;
+      max-width: 560px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .close-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 18px;
+    }
+    .close-btn:hover { border-color: var(--green); color: var(--text); }
+    pre {
+      background: #050D15;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      overflow-x: auto;
+      font-size: 12px;
+      color: #E2E8F0;
+      margin: 10px 0 14px;
+    }
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    footer {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 20px 24px 36px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-mark">&lt;/&gt;</div>
+      <div>
+        <h1>NITM-SOSC</h1>
+        <p>Beyond learning. Into building.</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <a class="btn" href="https://github.com/NITM-SOSC" target="_blank" rel="noopener">GitHub Org</a>
+      <button class="btn btn-primary" id="openJoinBtn">+ Add Yourself to the Tree</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="pill">EXPLORE | LEARN | BUILD | CONTRIBUTE</div>
+      <h2>The <span>Digital Community Tree</span></h2>
+      <p>Every leaf on this tree is a real NIT Manipur contributor with their own page inside <code>members/&lt;username&gt;/index.html</code>. Fork the repo, build your page, open a Pull Request, and watch the community unfold.</p>
+    </div>
+    <div class="stats">
+      <div class="stat-card">
+        <div class="stat-num" id="statMembers">0</div>
+        <div class="stat-label">Active Leaves</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="statTracks">0</div>
+        <div class="stat-label">Active Tracks</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="toolbar">
+    <div class="view-toggle" role="tablist">
+      <button class="toggle-btn active" id="btnTreeView">Digital Tree</button>
+      <button class="toggle-btn" id="btnGridView">Member Directory</button>
+    </div>
+    <div class="filters">
+      <input type="search" id="searchInput" class="search-input" placeholder="Search name, @handle, or skill..." />
+      <select id="trackFilter" class="filter-select">
+        <option value="ALL">All Tracks</option>
+      </select>
+    </div>
+  </section>
+
+  <main>
+    <div class="tree-stage" id="treeStage">
+      <div class="tree-hint">
+        <span>Click any leaf node to preview their profile and open their personal website.</span>
+        <span>Dashed amber nodes are starter templates waiting for student PRs.</span>
+      </div>
+      <svg id="treeSvg" class="tree-svg" viewBox="0 0 1080 540" role="img" aria-label="NITM-SOSC Digital Community Tree"></svg>
+    </div>
+
+    <div class="grid-stage" id="gridStage"></div>
+  </main>
+
+  <footer>
+    <span>NIT Manipur Students' Open Source Community (NITM-SOSC)</span>
+    <span>Powered by student Pull Requests &bull; <code>members/members.json</code></span>
+  </footer>
+
+  <!-- Member Preview Modal -->
+  <div class="modal-backdrop" id="memberModal">
+    <div class="modal">
+      <div class="modal-head">
+        <div class="card-top">
+          <div class="avatar" id="mAvatar">MY</div>
+          <div>
+            <div class="member-name" id="mName">Member Name</div>
+            <div class="member-handle" id="mHandle">@handle</div>
+          </div>
+        </div>
+        <button class="close-btn" id="closeMemberModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="member-role" id="mRole" style="margin-bottom:8px;"></div>
+      <p id="mTagline" style="color:#CBD5E1; font-size:14.5px; margin-bottom:12px;"></p>
+      <div class="tags" id="mTags"></div>
+      <div class="modal-actions">
+        <a class="btn btn-primary" id="mSiteLink" href="#" target="_blank" rel="noopener">Open Member Website &rarr;</a>
+        <a class="btn" id="mGithubLink" href="#" target="_blank" rel="noopener">GitHub Profile</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Join / Contribute Modal -->
+  <div class="modal-backdrop" id="joinModal">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h3 style="font-size:18px; font-weight:800;">Grow the Tree in 3 Steps</h3>
+          <p style="font-size:13px; color:var(--muted);">No merge conflicts. Pure HTML &amp; CSS welcome.</p>
+        </div>
+        <button class="close-btn" id="closeJoinModal" aria-label="Close">&times;</button>
+      </div>
+      <ol style="padding-left:18px; font-size:13.5px; color:#CBD5E1; display:flex; flex-direction:column; gap:8px;">
+        <li><strong>Fork &amp; Clone</strong> the repo, then create a branch: <code>git checkout -b add-yourname</code></li>
+        <li><strong>Create your personal website</strong> by copying <code>members/_template/index.html</code> to <code>members/&lt;your-github&gt;/index.html</code> and customizing it.</li>
+        <li><strong>Register your leaf</strong> by appending one object to <code>members/members.json</code> and opening a Pull Request:</li>
+      </ol>
+      <pre>{
+  "name": "Your Full Name",
+  "github": "your-github-username",
+  "role": "Contributor",
+  "track": "Frontend & Web",
+  "year": "B.Tech CSE",
+  "tagline": "One line about what you're learning or building.",
+  "tags": ["HTML", "CSS", "Git"],
+  "folder": "members/your-github-username/index.html",
+  "isTemplate": false
+}</pre>
+      <div class="modal-actions">
+        <a class="btn btn-primary" href="members/_template/index.html" target="_blank" rel="noopener">Preview Starter Template</a>
+        <button class="btn" id="closeJoinBtn2">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const FALLBACK_MEMBERS = [
+  {
+    "name": "Maverick Yumnam",
+    "github": "maverickyumnam",
+    "role": "Co-Founder & Maintainer",
+    "track": "Core & Maintainers",
+    "year": "B.Tech CSE",
+    "tagline": "Building open-source engineering culture at NIT Manipur — beyond learning, into building.",
+    "tags": [
+      "Open Source",
+      "Governance",
+      "Full-Stack",
+      "AI/ML"
+    ],
+    "folder": "members/maverickyumnam/index.html",
+    "isTemplate": false
+  },
+  {
+    "name": "[Your Name Here]",
+    "github": "template-frontend",
+    "role": "Starter Template — Frontend",
+    "track": "Frontend & Web",
+    "year": "Open Slot",
+    "tagline": "Copy members/_template/ into members/<your-github>/ to claim your branch on the tree!",
+    "tags": [
+      "HTML",
+      "CSS",
+      "UI"
+    ],
+    "folder": "members/_template/index.html",
+    "isTemplate": true
+  },
+  {
+    "name": "[Your Name Here]",
+    "github": "template-backend",
+    "role": "Starter Template — Backend",
+    "track": "Backend & Systems",
+    "year": "Open Slot",
+    "tagline": "APIs, databases, automation, or CLI tools — add your personal page and open your first PR.",
+    "tags": [
+      "Python",
+      "APIs",
+      "Git"
+    ],
+    "folder": "members/_template/index.html",
+    "isTemplate": true
+  },
+  {
+    "name": "[Your Name Here]",
+    "github": "template-docs-design",
+    "role": "Starter Template — Docs & UI/UX",
+    "track": "Docs & Design",
+    "year": "Open Slot",
+    "tagline": "Curiosity > experience. Wireframes, documentation, and first-time contributors start right here.",
+    "tags": [
+      "Docs",
+      "Figma",
+      "First PR"
+    ],
+    "folder": "members/_template/index.html",
+    "isTemplate": true
+  }
+];
+
+    let allMembers = [];
+    let currentView = 'tree';
+
+    const initials = (name) => {
+      const clean = name.replace(/[\[\]]/g, '').trim();
+      const parts = clean.split(/\s+/);
+      return ((parts[0]?.[0] || 'N') + (parts[1]?.[0] || '')).toUpperCase();
+    };
+
+    async function loadMembers() {
+      try {
+        const res = await fetch('./members/members.json', { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        allMembers = await res.json();
+      } catch (e) {
+        // Local file:// fallback so live demos work even without a dev server
+        allMembers = FALLBACK_MEMBERS;
+      }
+      populateFilters();
+      updateStats();
+      render();
+    }
+
+    function populateFilters() {
+      const select = document.getElementById('trackFilter');
+      const tracks = [...new Set(allMembers.map(m => m.track))];
+      select.innerHTML = '<option value="ALL">All Tracks</option>' +
+        tracks.map(t => `<option value="${t}">${t}</option>`).join('');
+    }
+
+    function updateStats() {
+      const realCount = allMembers.filter(m => !m.isTemplate).length;
+      const tracks = new Set(allMembers.map(m => m.track));
+      document.getElementById('statMembers').textContent = realCount + ' (+' + (allMembers.length - realCount) + ' open)';
+      document.getElementById('statTracks').textContent = tracks.size;
+    }
+
+    function getFilteredMembers() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const track = document.getElementById('trackFilter').value;
+      return allMembers.filter(m => {
+        const matchTrack = track === 'ALL' || m.track === track;
+        const hay = (m.name + ' ' + m.github + ' ' + m.role + ' ' + m.tagline + ' ' + (m.tags || []).join(' ')).toLowerCase();
+        return matchTrack && (!q || hay.includes(q));
+      });
+    }
+
+    function render() {
+      const list = getFilteredMembers();
+      renderTree(list);
+      renderGrid(list);
+    }
+
+    function renderTree(list) {
+      const svg = document.getElementById('treeSvg');
+      const grouped = {};
+      list.forEach(m => {
+        if (!grouped[m.track]) grouped[m.track] = [];
+        grouped[m.track].push(m);
+      });
+      const tracks = Object.keys(grouped);
+      const maxLeaves = Math.max(1, ...tracks.map(t => grouped[t].length));
+      const rowHeight = 96;
+      const totalLeaves = Math.max(4, list.length);
+      const svgHeight = Math.max(460, totalLeaves * 92 + 120);
+      svg.setAttribute('viewBox', `0 0 1080 ${svgHeight}`);
+
+      const rootX = 110;
+      const rootY = svgHeight / 2;
+      const trackX = 410;
+      const leafX = 760;
+
+      let out = `
+        <defs>
+          <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="4" result="blur" />
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+      `;
+
+      // Calculate leaf Y positions evenly
+      let leafCursor = 70;
+      const trackPositions = [];
+
+      tracks.forEach((trackName) => {
+        const members = grouped[trackName];
+        const leafYs = members.map(() => {
+          const y = leafCursor;
+          leafCursor += rowHeight;
+          return y;
+        });
+        const trackY = (leafYs[0] + leafYs[leafYs.length - 1]) / 2;
+        trackPositions.push({ trackName, trackY, members, leafYs });
+      });
+
+      // Draw links root -> tracks -> leaves
+      trackPositions.forEach((tp) => {
+        const c1x = (rootX + trackX) / 2;
+        out += `<path class="tree-link active" d="M ${rootX + 75} ${rootY} C ${c1x} ${rootY}, ${c1x} ${tp.trackY}, ${trackX - 95} ${tp.trackY}" />`;
+        tp.members.forEach((m, idx) => {
+          const ly = tp.leafYs[idx];
+          const c2x = (trackX + leafX) / 2;
+          const stroke = m.isTemplate ? '#64748B' : '#39E549';
+          const dash = m.isTemplate ? 'stroke-dasharray="6 5"' : '';
+          out += `<path fill="none" stroke="${stroke}" stroke-opacity="0.7" stroke-width="2" ${dash} d="M ${trackX + 95} ${tp.trackY} C ${c2x} ${tp.trackY}, ${c2x} ${ly}, ${leafX - 115} ${ly}" />`;
+        });
+      });
+
+      // Root Node
+      out += `
+        <g transform="translate(${rootX - 75}, ${rootY - 34})">
+          <rect width="150" height="68" rx="14" fill="#0D1B24" stroke="#39E549" stroke-width="2.2" filter="url(#glow)" />
+          <text x="75" y="30" text-anchor="middle" fill="#39E549" font-size="14" font-weight="800">NITM-SOSC</text>
+          <text x="75" y="49" text-anchor="middle" fill="#94A3B8" font-size="11">Community Root</text>
+        </g>
+      `;
+
+      // Track Nodes + Member Leaf Nodes
+      trackPositions.forEach((tp) => {
+        out += `
+          <g transform="translate(${trackX - 95}, ${tp.trackY - 24})">
+            <rect width="190" height="48" rx="12" fill="#122633" stroke="#1E3A2F" stroke-width="1.6" />
+            <text x="95" y="29" text-anchor="middle" fill="#F8FAFC" font-size="12.5" font-weight="700">${tp.trackName}</text>
+          </g>
+        `;
+
+        tp.members.forEach((m, idx) => {
+          const ly = tp.leafYs[idx];
+          const border = m.isTemplate ? '#F59E0B' : '#39E549';
+          const dash = m.isTemplate ? 'stroke-dasharray="6 4"' : '';
+          const globalIdx = allMembers.indexOf(m);
+          const safeName = m.name.length > 24 ? m.name.slice(0, 22) + '...' : m.name;
+          out += `
+            <g class="node-group" data-idx="${globalIdx}" transform="translate(${leafX - 115}, ${ly - 32})">
+              <rect class="node-rect" width="285" height="64" rx="13" fill="#0D1B24" stroke="${border}" stroke-width="1.6" ${dash} />
+              <circle cx="32" cy="32" r="18" fill="${m.isTemplate ? 'rgba(245,158,11,0.16)' : 'rgba(57,229,73,0.16)'}" stroke="${border}" stroke-width="1.4" />
+              <text x="32" y="37" text-anchor="middle" fill="${border}" font-size="12" font-weight="800">${initials(m.name)}</text>
+              <text x="62" y="28" fill="#F8FAFC" font-size="13.5" font-weight="700">${safeName}</text>
+              <text x="62" y="46" fill="#94A3B8" font-size="11.5">@${m.github} &bull; ${m.role.slice(0, 22)}</text>
+            </g>
+          `;
+        });
+      });
+
+      svg.innerHTML = out;
+      svg.querySelectorAll('.node-group').forEach(el => {
+        el.addEventListener('click', () => openMemberModal(allMembers[Number(el.dataset.idx)]));
+      });
+    }
+
+    function renderGrid(list) {
+      const grid = document.getElementById('gridStage');
+      if (!list.length) {
+        grid.innerHTML = '<p style="color:var(--muted);">No matching contributors found.</p>';
+        return;
+      }
+      grid.innerHTML = list.map((m) => {
+        const idx = allMembers.indexOf(m);
+        return `
+          <article class="member-card ${m.isTemplate ? 'template' : ''}" data-idx="${idx}">
+            <div class="card-top">
+              <div class="avatar ${m.isTemplate ? 'template' : ''}">${initials(m.name)}</div>
+              <div>
+                <div class="member-name">${m.name}</div>
+                <div class="member-handle">@${m.github}</div>
+              </div>
+            </div>
+            <div class="member-role">${m.role} &bull; ${m.track}</div>
+            <p class="member-tagline">${m.tagline}</p>
+            <div class="tags">${(m.tags || []).map(t => `<span class="tag">${t}</span>`).join('')}</div>
+          </article>
+        `;
+      }).join('');
+      grid.querySelectorAll('.member-card').forEach(card => {
+        card.addEventListener('click', () => openMemberModal(allMembers[Number(card.dataset.idx)]));
+      });
+    }
+
+    function openMemberModal(m) {
+      document.getElementById('mAvatar').textContent = initials(m.name);
+      document.getElementById('mAvatar').className = 'avatar' + (m.isTemplate ? ' template' : '');
+      document.getElementById('mName').textContent = m.name;
+      document.getElementById('mHandle').textContent = '@' + m.github + ' • ' + m.year;
+      document.getElementById('mRole').textContent = m.role + ' — ' + m.track;
+      document.getElementById('mTagline').textContent = m.tagline;
+      document.getElementById('mTags').innerHTML = (m.tags || []).map(t => `<span class="tag">${t}</span>`).join('');
+      document.getElementById('mSiteLink').href = m.folder;
+      const ghLink = document.getElementById('mGithubLink');
+      if (m.isTemplate) {
+        ghLink.href = 'https://github.com/NITM-SOSC';
+        ghLink.textContent = 'View NITM-SOSC Org';
+      } else {
+        ghLink.href = 'https://github.com/' + m.github;
+        ghLink.textContent = 'GitHub Profile';
+      }
+      document.getElementById('memberModal').classList.add('open');
+    }
+
+    document.getElementById('btnTreeView').addEventListener('click', () => {
+      currentView = 'tree';
+      document.getElementById('btnTreeView').classList.add('active');
+      document.getElementById('btnGridView').classList.remove('active');
+      document.getElementById('treeStage').style.display = 'block';
+      document.getElementById('gridStage').style.display = 'none';
+    });
+    document.getElementById('btnGridView').addEventListener('click', () => {
+      currentView = 'grid';
+      document.getElementById('btnGridView').classList.add('active');
+      document.getElementById('btnTreeView').classList.remove('active');
+      document.getElementById('treeStage').style.display = 'none';
+      document.getElementById('gridStage').style.display = 'grid';
+    });
+    document.getElementById('searchInput').addEventListener('input', render);
+    document.getElementById('trackFilter').addEventListener('change', render);
+
+    document.getElementById('closeMemberModal').addEventListener('click', () =>
+      document.getElementById('memberModal').classList.remove('open'));
+    document.getElementById('memberModal').addEventListener('click', (e) => {
+      if (e.target.id === 'memberModal') e.target.classList.remove('open');
+    });
+
+    document.getElementById('openJoinBtn').addEventListener('click', () =>
+      document.getElementById('joinModal').classList.add('open'));
+    document.getElementById('closeJoinModal').addEventListener('click', () =>
+      document.getElementById('joinModal').classList.remove('open'));
+    document.getElementById('closeJoinBtn2').addEventListener('click', () =>
+      document.getElementById('joinModal').classList.remove('open'));
+    document.getElementById('joinModal').addEventListener('click', (e) => {
+      if (e.target.id === 'joinModal') e.target.classList.remove('open');
+    });
+
+    loadMembers();
+  </script>
+</body>
+</html>
