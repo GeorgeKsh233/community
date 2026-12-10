@@ -1,30 +1,871 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="sosc">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Maverick Yumnam — NITM-SOSC</title>
+
+  <!-- Google Fonts: Space Grotesk (Display), Inter (Body), JetBrains Mono (CLI/HUD) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    /* ==========================================================================
+       1. THEME DESIGN TOKENS (SOSC | SWISS | BRUTAL)
+       ========================================================================== */
+    :root,
+    [data-theme="sosc"] {
+      --bg-page: #050D15;
+      --bg-panel: rgba(11, 23, 33, 0.88);
+      --bg-panel-solid: #0B1721;
+      --bg-elevated: #112331;
+      --bg-terminal: #040A10;
+      --accent: #39E549;
+      --accent-soft: rgba(57, 229, 73, 0.14);
+      --accent-glow: rgba(57, 229, 73, 0.35);
+      --accent-ink: #050D15;
+      --border: #1A332B;
+      --border-strong: rgba(57, 229, 73, 0.5);
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #7B93A8;
+      --shadow-panel: 0 20px 50px rgba(0, 0, 0, 0.45);
+      --radius-panel: 18px;
+      --radius-inner: 12px;
+      --radius-pill: 999px;
+      --border-width: 1px;
+      --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      --grid-line: rgba(57, 229, 73, 0.04);
+      --canvas-bg: #040A10;
+      --node-primary: #39E549;
+      --node-secondary: #94A3B8;
+      --edge-rgb: 57, 229, 73;
+    }
+
+    [data-theme="swiss"] {
+      --bg-page: #F5F5F7;
+      --bg-panel: #FFFFFF;
+      --bg-panel-solid: #FFFFFF;
+      --bg-elevated: #F1F5F9;
+      --bg-terminal: #0F172A;
+      --accent: #059669;
+      --accent-soft: rgba(5, 150, 105, 0.1);
+      --accent-glow: rgba(5, 150, 105, 0.25);
+      --accent-ink: #FFFFFF;
+      --border: #E2E8F0;
+      --border-strong: #059669;
+      --text-primary: #1A1A1A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --shadow-panel: 0 8px 30px rgba(15, 23, 42, 0.06);
+      --radius-panel: 16px;
+      --radius-inner: 10px;
+      --radius-pill: 999px;
+      --border-width: 1px;
+      --font-display: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      --grid-line: rgba(15, 23, 42, 0.035);
+      --canvas-bg: #F8FAFC;
+      --node-primary: #059669;
+      --node-secondary: #475569;
+      --edge-rgb: 5, 150, 105;
+    }
+
+    [data-theme="brutal"] {
+      --bg-page: #F4F4EE;
+      --bg-panel: #FFFFFF;
+      --bg-panel-solid: #FFFFFF;
+      --bg-elevated: #D9FF00;
+      --bg-terminal: #0A0A0A;
+      --accent: #D9FF00;
+      --accent-soft: #D9FF00;
+      --accent-glow: rgba(10, 10, 10, 0.25);
+      --accent-ink: #0A0A0A;
+      --border: #0A0A0A;
+      --border-strong: #0A0A0A;
+      --text-primary: #0A0A0A;
+      --text-secondary: #1F1F1F;
+      --text-muted: #404040;
+      --shadow-panel: 6px 6px 0px #0A0A0A;
+      --radius-panel: 4px;
+      --radius-inner: 2px;
+      --radius-pill: 2px;
+      --border-width: 3px;
+      --font-display: 'Space Grotesk', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --grid-line: rgba(10, 10, 10, 0.06);
+      --canvas-bg: #0A0A0A;
+      --node-primary: #D9FF00;
+      --node-secondary: #FFFFFF;
+      --edge-rgb: 217, 255, 0;
+    }
+
+    /* ==========================================================================
+       2. GLOBAL RESET & BASE LAYOUT
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+
+    button, a, input {
+      font-family: inherit;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* ==========================================================================
+       3. STUDIO SHELL & TOP REALITY-WARP BAR
+       ========================================================================== */
+    .studio-shell {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: clamp(14px, 2.2vw, 24px);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-height: 100vh;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 12px 18px;
+      background: var(--bg-panel);
+      border: var(--border-width) solid var(--border);
+      border-radius: var(--radius-panel);
+      box-shadow: var(--shadow-panel);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      transition: all 0.3s ease;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-primary);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: var(--radius-inner);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .back-link .arrow {
+      color: var(--accent);
+      transition: transform 0.2s ease;
+    }
+
+    [data-theme="brutal"] .back-link .arrow {
+      color: #0A0A0A;
+    }
+
+    .back-link:hover {
+      background: var(--accent-soft);
+    }
+
+    .back-link:hover .arrow {
+      transform: translateX(-4px);
+    }
+
+    .override-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--text-secondary);
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+      animation: pulse 2s infinite;
+    }
+
+    [data-theme="brutal"] .status-dot {
+      background: #0A0A0A;
+      box-shadow: none;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.8); }
+    }
+
+    /* Aesthetic Morph Switcher */
+    .theme-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-inner);
+    }
+
+    [data-theme="brutal"] .theme-switcher {
+      background: #FFFFFF;
+      border-width: 2px;
+    }
+
+    .theme-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 6px 10px;
+      border-radius: calc(var(--radius-inner) - 4px);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .theme-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .theme-btn.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    /* ==========================================================================
+       4. ASYMMETRIC BENTO COMMAND GRID
+       ========================================================================== */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1.15fr;
+      grid-template-rows: auto auto;
+      gap: 16px;
+      flex: 1;
+    }
+
+    .panel {
+      position: relative;
+      background: var(--bg-panel);
+      border: var(--border-width) solid var(--border);
+      border-radius: var(--radius-panel);
+      box-shadow: var(--shadow-panel);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      padding: clamp(20px, 2.6vw, 28px);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       5. PANEL 1: HERO IDENTITY & KINETIC TYPOGRAPHY
+       ========================================================================== */
+    .hero-panel {
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .hero-name {
+      font-family: var(--font-display);
+      font-size: clamp(36px, 4.8vw, 56px);
+      font-weight: 700;
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+      color: var(--text-primary);
+      cursor: pointer;
+      user-select: none;
+      margin-bottom: 10px;
+      transition: color 0.2s ease;
+    }
+
+    [data-theme="brutal"] .hero-name {
+      text-transform: uppercase;
+      letter-spacing: -0.04em;
+    }
+
+    .hero-role {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--border-strong);
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 18px;
+    }
+
+    [data-theme="brutal"] .hero-role {
+      color: #0A0A0A;
+      border: 2px solid #0A0A0A;
+    }
+
+    .hero-bio {
+      font-size: clamp(14.5px, 1.4vw, 16px);
+      line-height: 1.68;
+      color: var(--text-secondary);
+      max-width: 56ch;
+      margin-bottom: 20px;
+    }
+
+    .focus-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    .focus-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-elevated);
+      border: var(--border-width) solid var(--border);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .focus-pill:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .focus-pill.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+      box-shadow: 0 0 18px var(--accent-glow);
+    }
+
+    [data-theme="brutal"] .focus-pill {
+      background: #FFFFFF;
+      border: 2px solid #0A0A0A;
+    }
+
+    [data-theme="brutal"] .focus-pill.active {
+      background: #D9FF00;
+      color: #0A0A0A;
+      box-shadow: 3px 3px 0 #0A0A0A;
+    }
+
+    .telemetry-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: var(--radius-inner);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+
+    [data-theme="brutal"] .telemetry-bar {
+      background: #F4F4EE;
+      border: 2px solid #0A0A0A;
+    }
+
+    .telemetry-key {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    [data-theme="brutal"] .telemetry-key {
+      color: #0A0A0A;
+    }
+
+    /* ==========================================================================
+       6. PANEL 2: INTERACTIVE 3D DIGITAL TREE VIEWPORT
+       ========================================================================== */
+    .viewport-panel {
+      padding: 0;
+      min-height: 360px;
+      background: var(--canvas-bg);
+    }
+
+    .viewport-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 360px;
+      flex: 1;
+      cursor: grab;
+      user-select: none;
+    }
+
+    .viewport-wrap:active {
+      cursor: grabbing;
+    }
+
+    #tree-3d-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .hud-top-left,
+    .hud-top-right,
+    .hud-bottom {
+      position: absolute;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .hud-top-left {
+      top: 14px;
+      left: 16px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      background: rgba(5, 13, 21, 0.72);
+      border: 1px solid rgba(57, 229, 73, 0.25);
+      padding: 6px 10px;
+      border-radius: 8px;
+      backdrop-filter: blur(8px);
+    }
+
+    [data-theme="swiss"] .hud-top-left {
+      background: rgba(255, 255, 255, 0.85);
+      border-color: #CBD5E1;
+      color: #334155;
+    }
+
+    .hud-top-right {
+      top: 14px;
+      right: 16px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent);
+      background: rgba(5, 13, 21, 0.72);
+      border: 1px solid rgba(57, 229, 73, 0.25);
+      padding: 6px 10px;
+      border-radius: 8px;
+      backdrop-filter: blur(8px);
+    }
+
+    [data-theme="swiss"] .hud-top-right {
+      background: rgba(255, 255, 255, 0.85);
+      border-color: #CBD5E1;
+    }
+
+    .hud-bottom {
+      bottom: 14px;
+      left: 16px;
+      right: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      pointer-events: auto;
+    }
+
+    .canvas-controls {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .hud-btn {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(57, 229, 73, 0.3);
+      background: rgba(5, 13, 21, 0.82);
+      color: #E2E8F0;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    [data-theme="swiss"] .hud-btn {
+      background: rgba(255, 255, 255, 0.92);
+      color: #1A1A1A;
+      border-color: #CBD5E1;
+    }
+
+    .hud-btn:hover,
+    .hud-btn.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+
+    .node-inspector {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #E2E8F0;
+      background: rgba(5, 13, 21, 0.82);
+      border: 1px solid rgba(57, 229, 73, 0.25);
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+
+    [data-theme="swiss"] .node-inspector {
+      background: rgba(255, 255, 255, 0.92);
+      color: #1A1A1A;
+      border-color: #CBD5E1;
+    }
+
+    /* ==========================================================================
+       7. PANEL 3: REAL INTERACTIVE CLI TERMINAL
+       ========================================================================== */
+    .terminal-panel {
+      background: var(--bg-terminal);
+      color: #E2E8F0;
+      gap: 12px;
+      min-height: 300px;
+    }
+
+    .terminal-panel .panel-header {
+      color: #94A3B8;
+      margin-bottom: 4px;
+    }
+
+    .term-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .term-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #334155;
+    }
+
+    .term-dot:nth-child(1) { background: #EF4444; }
+    .term-dot:nth-child(2) { background: #F59E0B; }
+    .term-dot:nth-child(3) { background: #39E549; }
+
+    .quick-cmds {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .cmd-chip {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #CBD5E1;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .cmd-chip:hover {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+
+    .terminal-log {
+      flex: 1;
+      max-height: 190px;
+      overflow-y: auto;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.55;
+      padding-right: 6px;
+      scrollbar-width: thin;
+      scrollbar-color: #334155 transparent;
+    }
+
+    .term-line {
+      margin-bottom: 6px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .term-line.cmd { color: #39E549; }
+    .term-line.muted { color: #94A3B8; }
+    .term-line.accent { color: #D9FF00; }
+
+    .terminal-input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+    }
+
+    .prompt-label {
+      color: #39E549;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .terminal-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: #F8FAFC;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      outline: none;
+    }
+
+    /* ==========================================================================
+       8. PANEL 4: PROOF-OF-WORK MATRIX & PHYSICS PLAYGROUND CTA
+       ========================================================================== */
+    .pow-panel {
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .matrix-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(14, 1fr);
+      gap: 5px;
+      padding: 12px;
+      border-radius: var(--radius-inner);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+    }
+
+    [data-theme="brutal"] .matrix-grid {
+      background: #0A0A0A;
+      border: 2px solid #0A0A0A;
+    }
+
+    .matrix-cell {
+      aspect-ratio: 1;
+      border-radius: 3px;
+      background: rgba(148, 163, 184, 0.14);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                  background-color 0.25s ease,
+                  box-shadow 0.25s ease;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .cta-btn {
+      flex: 1 1 180px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 16px;
+      border-radius: var(--radius-inner);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 13.5px;
+      cursor: pointer;
+      border: var(--border-width) solid var(--border);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.2s ease,
+                  background-color 0.2s ease;
+    }
+
+    .cta-primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+      box-shadow: 0 8px 20px var(--accent-glow);
+    }
+
+    .cta-primary:hover {
+      transform: translateY(-2px);
+    }
+
+    .cta-secondary {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+    }
+
+    .cta-secondary:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .gravity-btn {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 18px;
+      border-radius: var(--radius-inner);
+      background: transparent;
+      border: 1.5px dashed var(--border-strong);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .gravity-btn:hover {
+      background: var(--accent-soft);
+      border-style: solid;
+      transform: translateY(-1px);
+    }
+
+    [data-theme="brutal"] .cta-primary,
+    [data-theme="brutal"] .cta-secondary,
+    [data-theme="brutal"] .gravity-btn {
+      border: 2px solid #0A0A0A;
+      box-shadow: 4px 4px 0 #0A0A0A;
+    }
+
+    /* ==========================================================================
+       9. VANILLA TEMPLATE EASTER EGG MODE
+       ========================================================================== */
+    .vanilla-wrapper {
+      display: none;
+      min-height: 100vh;
+      width: 100%;
       background: #050D15;
       color: #F8FAFC;
-      min-height: 100vh;
-      display: grid;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       place-items: center;
       padding: 24px;
     }
-    .card {
+
+    body.vanilla-mode .studio-shell {
+      display: none;
+    }
+
+    body.vanilla-mode .vanilla-wrapper {
+      display: grid;
+    }
+
+    .vanilla-banner {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 10px 18px;
+      background: #0D1B24;
+      border: 1px solid #39E549;
+      border-radius: 999px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      color: #E2E8F0;
+    }
+
+    .vanilla-break-btn {
+      background: #39E549;
+      color: #050D15;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .vanilla-card {
       max-width: 600px;
       width: 100%;
       background: #0D1B24;
       border: 1px solid #1E3A2F;
       border-radius: 18px;
       padding: 32px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
     }
-    .back {
+
+    .vanilla-card .v-back {
       display: inline-block;
       color: #39E549;
       text-decoration: none;
@@ -32,12 +873,12 @@
       font-weight: 600;
       margin-bottom: 20px;
     }
-    .back:hover { text-decoration: underline; }
-    h1 { font-size: 30px; font-weight: 800; margin-bottom: 6px; }
-    .role { color: #39E549; font-weight: 600; font-size: 14.5px; margin-bottom: 16px; }
-    p { color: #CBD5E1; line-height: 1.65; margin-bottom: 18px; }
-    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
-    .tag {
+
+    .vanilla-card h1 { font-size: 30px; font-weight: 800; margin-bottom: 6px; }
+    .vanilla-card .v-role { color: #39E549; font-weight: 600; font-size: 14.5px; margin-bottom: 16px; }
+    .vanilla-card p { color: #CBD5E1; line-height: 1.65; margin-bottom: 18px; }
+    .vanilla-card .v-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+    .vanilla-card .v-tag {
       background: #122633;
       border: 1px solid #1E3A2F;
       padding: 5px 12px;
@@ -45,8 +886,8 @@
       font-size: 12.5px;
       color: #E2E8F0;
     }
-    .links { display: flex; gap: 12px; flex-wrap: wrap; }
-    .btn {
+    .vanilla-card .v-links { display: flex; gap: 12px; flex-wrap: wrap; }
+    .vanilla-card .v-btn {
       padding: 10px 16px;
       border-radius: 10px;
       text-decoration: none;
@@ -55,29 +896,917 @@
       background: #39E549;
       color: #050D15;
     }
-    .btn-outline {
+    .vanilla-card .v-btn-outline {
       background: transparent;
       color: #F8FAFC;
       border: 1px solid #1E3A2F;
     }
+
+    /* ==========================================================================
+       10. 2D GRAVITY PHYSICS PLAYGROUND OVERLAY
+       ========================================================================== */
+    .physics-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(5, 13, 21, 0.86);
+      backdrop-filter: blur(8px);
+      display: none;
+      overflow: hidden;
+    }
+
+    .physics-overlay.active {
+      display: block;
+    }
+
+    .physics-hud {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 110;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: #0D1B24;
+      border: 1px solid #39E549;
+      color: #F8FAFC;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5);
+    }
+
+    .physics-reset-btn {
+      background: #39E549;
+      color: #050D15;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .phys-block {
+      position: absolute;
+      top: 0;
+      left: 0;
+      padding: 14px 20px;
+      border-radius: 12px;
+      background: #0D1B24;
+      border: 2px solid #39E549;
+      color: #F8FAFC;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: grab;
+      user-select: none;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      touch-action: none;
+    }
+
+    .phys-block:active {
+      cursor: grabbing;
+    }
+
+    .phys-block.accent {
+      background: #39E549;
+      color: #050D15;
+    }
+
+    /* ==========================================================================
+       11. RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 960px) {
+      .bento-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .viewport-panel,
+      .viewport-wrap {
+        min-height: 320px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .top-bar {
+        justify-content: center;
+      }
+
+      .matrix-grid {
+        grid-template-columns: repeat(10, 1fr);
+      }
+    }
   </style>
 </head>
 <body>
-  <main class="card">
-    <a class="back" href="../../index.html">&larr; Back to NITM-SOSC Digital Tree</a>
-    <h1>Maverick Yumnam</h1>
-    <div class="role">Co-Founder &amp; Maintainer &bull; NITM-SOSC</div>
-    <p>Building an open-source engineering culture at NIT Manipur where students ship real campus tools, review each other's code, and graduate with verifiable proof of work.</p>
-    <div class="tags">
-      <span class="tag">Open Source</span>
-      <span class="tag">Governance</span>
-      <span class="tag">Full-Stack</span>
-      <span class="tag">AI / ML</span>
+  <!-- ========================================================================
+       A. FULL-VIEWPORT BENTO COMMAND STUDIO
+       ======================================================================== -->
+  <div class="studio-shell" id="studio-shell">
+    <!-- 1. TOP UTILITY / REALITY-WARP BAR -->
+    <header class="top-bar">
+      <a class="back-link" href="../../index.html">
+        <span class="arrow" aria-hidden="true">&larr;</span>
+        <span>Back to NITM-SOSC Digital Tree</span>
+      </a>
+
+      <div class="override-status" title="Custom Single-File Template Override">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>TEMPLATE_OVERRIDE // ACTIVE</span>
+      </div>
+
+      <div class="theme-switcher" role="group" aria-label="Aesthetic Morph Switcher">
+        <button type="button" class="theme-btn active" data-theme-set="sosc">SOSC</button>
+        <button type="button" class="theme-btn" data-theme-set="swiss">SWISS</button>
+        <button type="button" class="theme-btn" data-theme-set="brutal">BRUTAL</button>
+        <button type="button" class="theme-btn" data-theme-set="vanilla">VANILLA</button>
+      </div>
+    </header>
+
+    <!-- MAIN ASYMMETRIC BENTO GRID -->
+    <main class="bento-grid">
+      <!-- 2. HERO IDENTITY & KINETIC TYPOGRAPHY PANEL (Top-Left) -->
+      <section class="panel hero-panel">
+        <div>
+          <div class="panel-header">
+            <span>01 // IDENTITY</span>
+            <span>NIT MANIPUR</span>
+          </div>
+
+          <h1 class="hero-name" id="kinetic-name" title="Hover or click to scramble">Maverick Yumnam</h1>
+
+          <div class="hero-role">Co-Founder &amp; Maintainer &bull; NITM-SOSC</div>
+
+          <p class="hero-bio">
+            Building an open-source engineering culture at NIT Manipur where students ship real campus tools, review each other's code, and graduate with verifiable proof of work.
+          </p>
+        </div>
+
+        <div>
+          <div class="focus-tags" role="group" aria-label="Core Focus Areas">
+            <button type="button" class="focus-pill active" data-focus="Open Source">Open Source</button>
+            <button type="button" class="focus-pill" data-focus="Governance">Governance</button>
+            <button type="button" class="focus-pill" data-focus="Full-Stack">Full-Stack</button>
+            <button type="button" class="focus-pill" data-focus="AI / ML">AI / ML</button>
+          </div>
+
+          <div class="telemetry-bar" aria-live="polite">
+            <span><span class="telemetry-key" id="tel-focus">FOCUS: OPEN SOURCE</span></span>
+            <span id="tel-desc">Public PRs, code reviews &amp; real campus repos</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. INTERACTIVE 3D DIGITAL TREE VIEWPORT (Top-Right) -->
+      <section class="panel viewport-panel" aria-label="Interactive 3D Digital Tree">
+        <div class="viewport-wrap" id="viewport-wrap">
+          <canvas id="tree-3d-canvas"></canvas>
+
+          <div class="hud-top-left">
+            <div>3D DIGITAL TREE // DRAG TO ORBIT</div>
+            <div id="hud-coords">ROT X: 0.00 | Y: 0.00</div>
+          </div>
+
+          <div class="hud-top-right" id="hud-fps">60 FPS</div>
+
+          <div class="hud-bottom">
+            <div class="canvas-controls">
+              <button type="button" class="hud-btn active" id="btn-orbit">Auto-Orbit</button>
+              <button type="button" class="hud-btn" id="btn-pulse">Matrix Pulse</button>
+              <button type="button" class="hud-btn" id="btn-zerog">Zero-G</button>
+            </div>
+            <div class="node-inspector" id="node-inspector">NODE: NIT Manipur</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. REAL INTERACTIVE CLI TERMINAL (Bottom-Left) -->
+      <section class="panel terminal-panel" aria-label="Interactive Command Line">
+        <div class="panel-header">
+          <span>03 // SHELL — maverick@nitm-sosc</span>
+          <div class="term-dots" aria-hidden="true">
+            <span class="term-dot"></span>
+            <span class="term-dot"></span>
+            <span class="term-dot"></span>
+          </div>
+        </div>
+
+        <div class="quick-cmds" aria-label="Quick terminal commands">
+          <button type="button" class="cmd-chip" data-cmd="help">help</button>
+          <button type="button" class="cmd-chip" data-cmd="whoami">whoami</button>
+          <button type="button" class="cmd-chip" data-cmd="git log">git log</button>
+          <button type="button" class="cmd-chip" data-cmd="stack">stack</button>
+          <button type="button" class="cmd-chip" data-cmd="gravity">gravity</button>
+          <button type="button" class="cmd-chip" data-cmd="theme swiss">theme</button>
+          <button type="button" class="cmd-chip" data-cmd="theme vanilla">vanilla</button>
+        </div>
+
+        <div class="terminal-log" id="terminal-log" aria-live="polite">
+          <div class="term-line muted">NITM-SOSC Interactive Shell v2.6 — Type 'help' or click a command chip.</div>
+        </div>
+
+        <form class="terminal-input-row" id="terminal-form" autocomplete="off">
+          <span class="prompt-label">maverick@nitm-sosc:~$</span>
+          <input
+            type="text"
+            class="terminal-input"
+            id="terminal-input"
+            placeholder="type a command..."
+            aria-label="Terminal command input"
+          />
+        </form>
+      </section>
+
+      <!-- 5. PROOF-OF-WORK MATRIX & PHYSICS PLAYGROUND (Bottom-Right) -->
+      <section class="panel pow-panel">
+        <div class="matrix-wrap">
+          <div class="panel-header" style="margin-bottom: 4px;">
+            <span>04 // PROOF-OF-WORK MATRIX</span>
+            <span id="matrix-energy">ENERGY: READY</span>
+          </div>
+          <div class="matrix-grid" id="matrix-grid" aria-label="Interactive Proof-of-Work Contribution Matrix"></div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <div class="cta-row">
+            <a
+              class="cta-btn cta-primary"
+              href="https://github.com/maverickyumnam"
+              target="_blank"
+              rel="noopener"
+            >
+              <span>GitHub (@maverickyumnam)</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a
+              class="cta-btn cta-secondary"
+              href="https://github.com/NITM-SOSC"
+              target="_blank"
+              rel="noopener"
+            >
+              <span>NITM-SOSC Org</span>
+            </a>
+          </div>
+
+          <button type="button" class="gravity-btn" id="btn-break-gravity">
+            <span>&#9889; BREAK GRAVITY — LAUNCH 2D PHYSICS PLAYGROUND</span>
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ========================================================================
+       B. VANILLA EASTER EGG MODE (THE ORIGINAL 60-LINE STATIC CARD)
+       ======================================================================== -->
+  <div class="vanilla-wrapper" id="vanilla-wrapper">
+    <div class="vanilla-banner">
+      <span>The Default Template. Boring, right?</span>
+      <button type="button" class="vanilla-break-btn" id="btn-break-free">Break Free Again &rarr;</button>
     </div>
-    <div class="links">
-      <a class="btn" href="https://github.com/maverickyumnam" target="_blank" rel="noopener">GitHub (@maverickyumnam)</a>
-      <a class="btn btn-outline" href="https://github.com/NITM-SOSC" target="_blank" rel="noopener">NITM-SOSC Org</a>
+
+    <main class="vanilla-card">
+      <a class="v-back" href="../../index.html">&larr; Back to NITM-SOSC Digital Tree</a>
+      <h1>Maverick Yumnam</h1>
+      <div class="v-role">Co-Founder &amp; Maintainer &bull; NITM-SOSC</div>
+      <p>Building an open-source engineering culture at NIT Manipur where students ship real campus tools, review each other's code, and graduate with verifiable proof of work.</p>
+      <div class="v-tags">
+        <span class="v-tag">Open Source</span>
+        <span class="v-tag">Governance</span>
+        <span class="v-tag">Full-Stack</span>
+        <span class="v-tag">AI / ML</span>
+      </div>
+      <div class="v-links">
+        <a class="v-btn" href="https://github.com/maverickyumnam" target="_blank" rel="noopener">GitHub (@maverickyumnam)</a>
+        <a class="v-btn v-btn-outline" href="https://github.com/NITM-SOSC" target="_blank" rel="noopener">NITM-SOSC Org</a>
+      </div>
+    </main>
+  </div>
+
+  <!-- ========================================================================
+       C. 2D GRAVITY PHYSICS PLAYGROUND OVERLAY
+       ======================================================================== -->
+  <div class="physics-overlay" id="physics-overlay" aria-hidden="true">
+    <div class="physics-hud">
+      <span>GRAVITY BROKEN // DRAG &amp; THROW BLOCKS</span>
+      <button type="button" class="physics-reset-btn" id="btn-reset-physics">Reset Layout</button>
     </div>
-  </main>
+    <div id="physics-stage"></div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ======================================================================
+         1. AESTHETIC MORPH SWITCHER (SOSC | SWISS | BRUTAL | VANILLA)
+         ====================================================================== */
+      const rootEl = document.documentElement;
+      const bodyEl = document.body;
+      const themeButtons = document.querySelectorAll('.theme-btn');
+      const breakFreeBtn = document.getElementById('btn-break-free');
+      let lastNonVanillaTheme = 'sosc';
+
+      function setTheme(themeName) {
+        const valid = ['sosc', 'swiss', 'brutal', 'vanilla'];
+        if (!valid.includes(themeName)) return false;
+
+        if (themeName === 'vanilla') {
+          bodyEl.classList.add('vanilla-mode');
+        } else {
+          bodyEl.classList.remove('vanilla-mode');
+          rootEl.setAttribute('data-theme', themeName);
+          lastNonVanillaTheme = themeName;
+        }
+
+        themeButtons.forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.themeSet === themeName);
+        });
+
+        return true;
+      }
+
+      themeButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.themeSet;
+          setTheme(target);
+          if (target !== 'vanilla') {
+            appendTermLine(`theme ${target}`, 'cmd');
+            appendTermLine(`Switched visual engine to [${target.toUpperCase()}].`, 'muted');
+          }
+        });
+      });
+
+      breakFreeBtn.addEventListener('click', () => {
+        setTheme(lastNonVanillaTheme);
+        appendTermLine('Template override restored. Welcome back.', 'accent');
+      });
+
+      /* ======================================================================
+         2. KINETIC TYPOGRAPHY SCRAMBLE ON NAME
+         ====================================================================== */
+      const nameEl = document.getElementById('kinetic-name');
+      const originalName = 'Maverick Yumnam';
+      const scrambleChars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&*';
+      let scrambleTimer = null;
+
+      function triggerScramble() {
+        clearInterval(scrambleTimer);
+        let iteration = 0;
+        scrambleTimer = setInterval(() => {
+          nameEl.textContent = originalName
+            .split('')
+            .map((char, idx) => {
+              if (char === ' ') return ' ';
+              if (idx < iteration) return originalName[idx];
+              return scrambleChars[Math.floor(Math.random() * scrambleChars.length)];
+            })
+            .join('');
+
+          iteration += 0.5;
+          if (iteration >= originalName.length) {
+            clearInterval(scrambleTimer);
+            nameEl.textContent = originalName;
+          }
+        }, 28);
+      }
+
+      nameEl.addEventListener('mouseenter', triggerScramble);
+      nameEl.addEventListener('click', triggerScramble);
+
+      /* ======================================================================
+         3. FOCUS PILLS & TELEMETRY SYNC
+         ====================================================================== */
+      const focusPills = document.querySelectorAll('.focus-pill');
+      const telFocus = document.getElementById('tel-focus');
+      const telDesc = document.getElementById('tel-desc');
+
+      const focusTelemetry = {
+        'Open Source': 'Public PRs, code reviews & real campus repos',
+        'Governance': 'Maintainer RFCs, standards & community stewardship',
+        'Full-Stack': 'End-to-end web systems & campus engineering tools',
+        'AI / ML': 'Applied ML pipelines & intelligent developer tooling'
+      };
+
+      let focusedNodeLabel = 'Open Source';
+
+      focusPills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          const domain = pill.dataset.focus;
+          focusedNodeLabel = domain;
+
+          focusPills.forEach((p) => p.classList.toggle('active', p === pill));
+          telFocus.textContent = `FOCUS: ${domain.toUpperCase()}`;
+          telDesc.textContent = focusTelemetry[domain] || '';
+
+          appendTermLine(`focus --domain "${domain}"`, 'cmd');
+          appendTermLine(`3D Tree locked onto [${domain}] — ${focusTelemetry[domain]}`, 'muted');
+        });
+      });
+
+      /* ======================================================================
+         4. INTERACTIVE 3D DIGITAL TREE VIEWPORT (PURE VANILLA JS)
+         ====================================================================== */
+      const canvas = document.getElementById('tree-3d-canvas');
+      const ctx = canvas.getContext('2d');
+      const viewportWrap = document.getElementById('viewport-wrap');
+      const hudCoords = document.getElementById('hud-coords');
+      const hudFps = document.getElementById('hud-fps');
+      const nodeInspector = document.getElementById('node-inspector');
+
+      const btnOrbit = document.getElementById('btn-orbit');
+      const btnPulse = document.getElementById('btn-pulse');
+      const btnZeroG = document.getElementById('btn-zerog');
+
+      let cw = 0;
+      let ch = 0;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      // 3D Camera & State
+      let rotX = 0.25;
+      let rotY = 0.4;
+      let autoOrbit = true;
+      let matrixPulse = false;
+      let zeroG = false;
+      let isDragging = false;
+      let lastPointer = { x: 0, y: 0 };
+      let hoverPointer = { x: -999, y: -999 };
+
+      // Digital Tree 3D Constellation Nodes
+      const baseNodes = [
+        { label: 'NIT Manipur', x: 0, y: 0, z: 0, core: true },
+        { label: 'Open Source', x: -115, y: -65, z: 60 },
+        { label: 'Governance', x: 115, y: -70, z: 45 },
+        { label: 'Full-Stack', x: -105, y: 75, z: -55 },
+        { label: 'AI / ML', x: 110, y: 70, z: -65 },
+        { label: 'Campus Tools', x: 0, y: -125, z: -40 },
+        { label: 'Code Review', x: -15, y: 120, z: 75 },
+        { label: 'Proof of Work', x: 0, y: 15, z: -135 },
+        { label: 'NITM-SOSC', x: 20, y: -15, z: 130 }
+      ];
+
+      const treeNodes = baseNodes.map((n, i) => ({
+        ...n,
+        ox: n.x,
+        oy: n.y,
+        oz: n.z,
+        phase: i * 0.9
+      }));
+
+      // Edges forming a branching digital tree / neural graph
+      const treeEdges = [
+        [0, 1], [0, 2], [0, 3], [0, 4], [0, 5], [0, 6], [0, 7], [0, 8],
+        [1, 5], [2, 5], [1, 8], [2, 8], [3, 6], [4, 6], [3, 7], [4, 7],
+        [1, 3], [2, 4]
+      ];
+
+      function resize3DCanvas() {
+        const rect = viewportWrap.getBoundingClientRect();
+        cw = Math.max(260, rect.width);
+        ch = Math.max(300, rect.height);
+        canvas.width = Math.floor(cw * dpr);
+        canvas.height = Math.floor(ch * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      // Pointer / Touch Drag Orbit
+      function startDrag(x, y) {
+        isDragging = true;
+        lastPointer = { x, y };
+      }
+
+      function moveDrag(x, y) {
+        const rect = viewportWrap.getBoundingClientRect();
+        hoverPointer.x = x - rect.left;
+        hoverPointer.y = y - rect.top;
+
+        if (!isDragging) return;
+        const dx = x - lastPointer.x;
+        const dy = y - lastPointer.y;
+        rotY += dx * 0.008;
+        rotX += dy * 0.008;
+        lastPointer = { x, y };
+      }
+
+      viewportWrap.addEventListener('mousedown', (e) => startDrag(e.clientX, e.clientY));
+      window.addEventListener('mousemove', (e) => moveDrag(e.clientX, e.clientY));
+      window.addEventListener('mouseup', () => { isDragging = false; });
+
+      viewportWrap.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) startDrag(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+
+      viewportWrap.addEventListener('touchmove', (e) => {
+        if (e.touches.length === 1) moveDrag(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+
+      viewportWrap.addEventListener('touchend', () => { isDragging = false; });
+
+      btnOrbit.addEventListener('click', () => {
+        autoOrbit = !autoOrbit;
+        btnOrbit.classList.toggle('active', autoOrbit);
+      });
+
+      btnPulse.addEventListener('click', () => {
+        matrixPulse = !matrixPulse;
+        btnPulse.classList.toggle('active', matrixPulse);
+      });
+
+      btnZeroG.addEventListener('click', () => {
+        zeroG = !zeroG;
+        btnZeroG.classList.toggle('active', zeroG);
+      });
+
+      let lastFrameTime = performance.now();
+      let fpsCounter = 60;
+
+      function render3DTree(now) {
+        const dt = Math.max(1, now - lastFrameTime);
+        lastFrameTime = now;
+        fpsCounter = Math.round(fpsCounter * 0.9 + (1000 / dt) * 0.1);
+        hudFps.textContent = `${fpsCounter} FPS`;
+
+        if (autoOrbit && !isDragging) {
+          rotY += 0.0045;
+          rotX += Math.sin(now * 0.0005) * 0.0008;
+        }
+
+        hudCoords.textContent = `ROT X: ${rotX.toFixed(2)} | Y: ${(rotY % 6.28).toFixed(2)}`;
+
+        const styles = getComputedStyle(rootEl);
+        const edgeRgb = styles.getPropertyValue('--edge-rgb').trim() || '57, 229, 73';
+        const nodePrimary = styles.getPropertyValue('--node-primary').trim() || '#39E549';
+        const nodeSecondary = styles.getPropertyValue('--node-secondary').trim() || '#94A3B8';
+
+        ctx.clearRect(0, 0, cw, ch);
+
+        const cosX = Math.cos(rotX);
+        const sinX = Math.sin(rotX);
+        const cosY = Math.cos(rotY);
+        const sinY = Math.sin(rotY);
+        const fov = 360;
+
+        // Project 3D coordinates to 2D
+        const projected = treeNodes.map((n) => {
+          const floatOffset = zeroG ? Math.sin(now * 0.0025 + n.phase) * 26 : 0;
+          const px = n.ox + (zeroG ? Math.cos(now * 0.0018 + n.phase) * 16 : 0);
+          const py = n.oy + floatOffset;
+          const pz = n.oz;
+
+          // Rotate Y
+          const x1 = px * cosY - pz * sinY;
+          const z1 = pz * cosY + px * sinY;
+          // Rotate X
+          const y2 = py * cosX - z1 * sinX;
+          const z2 = z1 * cosX + py * sinX;
+
+          const scale = fov / (fov + z2 + 210);
+          return {
+            x: cw / 2 + x1 * scale,
+            y: ch / 2 + y2 * scale,
+            z: z2,
+            scale,
+            label: n.label,
+            core: n.core
+          };
+        });
+
+        // Draw Edges
+        treeEdges.forEach(([aIdx, bIdx], i) => {
+          const a = projected[aIdx];
+          const b = projected[bIdx];
+          const depthAlpha = Math.max(0.12, Math.min(0.65, (a.scale + b.scale) * 0.35));
+
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.strokeStyle = `rgba(${edgeRgb}, ${depthAlpha.toFixed(2)})`;
+          ctx.lineWidth = a.core || b.core ? 1.5 : 1;
+          ctx.stroke();
+
+          // Optional Matrix Pulse packet traveling along edges
+          if (matrixPulse) {
+            const t = ((now * 0.0012 + i * 0.17) % 1);
+            const px = a.x + (b.x - a.x) * t;
+            const py = a.y + (b.y - a.y) * t;
+            ctx.beginPath();
+            ctx.arc(px, py, 2.6, 0, Math.PI * 2);
+            ctx.fillStyle = nodePrimary;
+            ctx.fill();
+          }
+        });
+
+        // Sort nodes back-to-front & detect hover
+        let hoveredNode = null;
+        const sorted = [...projected].sort((a, b) => b.z - a.z);
+
+        sorted.forEach((p) => {
+          const distToMouse = Math.hypot(p.x - hoverPointer.x, p.y - hoverPointer.y);
+          const isHovered = distToMouse < 22;
+          const isFocused = p.label === focusedNodeLabel;
+          if (isHovered) hoveredNode = p.label;
+
+          const radius = (p.core ? 7 : 5) * p.scale + (isHovered || isFocused ? 2.5 : 0);
+
+          // Outer glow ring for core, hovered, or focused node
+          if (p.core || isHovered || isFocused) {
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, radius + 6, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(${edgeRgb}, 0.22)`;
+            ctx.fill();
+          }
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, Math.max(2.5, radius), 0, Math.PI * 2);
+          ctx.fillStyle = p.core || isHovered || isFocused ? nodePrimary : nodeSecondary;
+          ctx.fill();
+
+          // Node label
+          ctx.font = `600 ${Math.max(10, Math.round(11 * p.scale))}px "JetBrains Mono", monospace`;
+          ctx.fillStyle = isHovered || isFocused ? nodePrimary : nodeSecondary;
+          ctx.fillText(p.label, p.x + radius + 6, p.y + 4);
+        });
+
+        if (hoveredNode) {
+          nodeInspector.textContent = `NODE: ${hoveredNode}`;
+        }
+
+        requestAnimationFrame(render3DTree);
+      }
+
+      /* ======================================================================
+         5. REAL INTERACTIVE CLI TERMINAL
+         ====================================================================== */
+      const termLog = document.getElementById('terminal-log');
+      const termForm = document.getElementById('terminal-form');
+      const termInput = document.getElementById('terminal-input');
+      const cmdChips = document.querySelectorAll('.cmd-chip');
+
+      function appendTermLine(text, cls = '') {
+        const div = document.createElement('div');
+        div.className = `term-line ${cls}`.trim();
+        div.textContent = text;
+        termLog.appendChild(div);
+        termLog.scrollTop = termLog.scrollHeight;
+      }
+
+      function executeCommand(raw) {
+        const input = raw.trim();
+        if (!input) return;
+
+        appendTermLine(`maverick@nitm-sosc:~$ ${input}`, 'cmd');
+        const parts = input.toLowerCase().split(/\s+/);
+        const cmd = parts[0];
+
+        if (cmd === 'help') {
+          appendTermLine('Available commands:', 'accent');
+          appendTermLine('  whoami           — Role, mission & NITM-SOSC ethos', 'muted');
+          appendTermLine('  stack            — Core focus ASCII proficiency chart', 'muted');
+          appendTermLine('  git log          — Recent NITM-SOSC culture commits', 'muted');
+          appendTermLine('  theme <mode>     — sosc | swiss | brutal | vanilla', 'muted');
+          appendTermLine('  gravity          — Launch 2D Physics Playground', 'muted');
+          appendTermLine('  clear            — Clear terminal output', 'muted');
+        } else if (cmd === 'whoami') {
+          appendTermLine('Maverick Yumnam — Co-Founder & Maintainer • NITM-SOSC');
+          appendTermLine('Mission: Building an open-source engineering culture at NIT Manipur where students ship real campus tools, review each other\'s code, and graduate with verifiable proof of work.', 'muted');
+        } else if (cmd === 'stack') {
+          appendTermLine('Open Source  [██████████████████░░] 95%', 'accent');
+          appendTermLine('Governance   [█████████████████░░░] 90%', 'accent');
+          appendTermLine('Full-Stack   [██████████████████░░] 92%', 'accent');
+          appendTermLine('AI / ML      [████████████████░░░░] 85%', 'accent');
+        } else if (input.toLowerCase() === 'git log') {
+          appendTermLine('commit 9f4e2a1 (HEAD -> main) feat: shatter static profile template', 'accent');
+          appendTermLine('commit 7c1b8d4 feat: launch NITM-SOSC peer code-review culture', 'muted');
+          appendTermLine('commit 3a9d0f2 init: bootstrap open-source engineering at NIT Manipur', 'muted');
+        } else if (cmd === 'theme') {
+          const target = parts[1];
+          if (setTheme(target)) {
+            appendTermLine(`Theme morphed to [${target.toUpperCase()}].`, 'accent');
+          } else {
+            appendTermLine('Usage: theme <sosc|swiss|brutal|vanilla>', 'muted');
+          }
+        } else if (cmd === 'gravity') {
+          appendTermLine('Disabling gravity constraints...', 'accent');
+          launchPhysicsPlayground();
+        } else if (cmd === 'clear') {
+          termLog.innerHTML = '';
+        } else {
+          appendTermLine(`Command not found: '${input}'. Type 'help' for commands.`, 'muted');
+        }
+      }
+
+      termForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        executeCommand(termInput.value);
+        termInput.value = '';
+      });
+
+      cmdChips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          executeCommand(chip.dataset.cmd);
+        });
+      });
+
+      /* ======================================================================
+         6. GENERATIVE PROOF-OF-WORK RIPPLE MATRIX
+         ====================================================================== */
+      const matrixGrid = document.getElementById('matrix-grid');
+      const matrixEnergy = document.getElementById('matrix-energy');
+      const cols = 14;
+      const rows = 5;
+      const cells = [];
+
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const cell = document.createElement('div');
+          cell.className = 'matrix-cell';
+          cell.dataset.r = r;
+          cell.dataset.c = c;
+          matrixGrid.appendChild(cell);
+          cells.push(cell);
+        }
+      }
+
+      matrixGrid.addEventListener('mousemove', (e) => {
+        const rect = matrixGrid.getBoundingClientRect();
+        const mx = e.clientX - rect.left;
+        const my = e.clientY - rect.top;
+        const styles = getComputedStyle(rootEl);
+        const edgeRgb = styles.getPropertyValue('--edge-rgb').trim() || '57, 229, 73';
+
+        let activeCount = 0;
+        cells.forEach((cell) => {
+          const cr = cell.getBoundingClientRect();
+          const cx = cr.left - rect.left + cr.width / 2;
+          const cy = cr.top - rect.top + cr.height / 2;
+          const dist = Math.hypot(mx - cx, my - cy);
+
+          if (dist < 85) {
+            const intensity = 1 - dist / 85;
+            activeCount++;
+            cell.style.backgroundColor = `rgba(${edgeRgb}, ${(0.25 + intensity * 0.75).toFixed(2)})`;
+            cell.style.transform = `scale(${(1 + intensity * 0.22).toFixed(2)})`;
+          } else {
+            cell.style.backgroundColor = '';
+            cell.style.transform = '';
+          }
+        });
+        matrixEnergy.textContent = `SHIPPING PULSE: ${Math.min(100, activeCount * 5)}%`;
+      });
+
+      matrixGrid.addEventListener('mouseleave', () => {
+        cells.forEach((cell) => {
+          cell.style.backgroundColor = '';
+          cell.style.transform = '';
+        });
+        matrixEnergy.textContent = 'ENERGY: READY';
+      });
+
+      /* ======================================================================
+         7. 2D GRAVITY PHYSICS PLAYGROUND ("BREAK GRAVITY")
+         ====================================================================== */
+      const physicsOverlay = document.getElementById('physics-overlay');
+      const physicsStage = document.getElementById('physics-stage');
+      const btnBreakGravity = document.getElementById('btn-break-gravity');
+      const btnResetPhysics = document.getElementById('btn-reset-physics');
+
+      let physRunning = false;
+      let physBodies = [];
+      let draggedBody = null;
+      let dragOffset = { x: 0, y: 0 };
+      let lastDragPos = { x: 0, y: 0 };
+
+      const blockLabels = [
+        { text: 'Maverick Yumnam', accent: true },
+        { text: 'NITM-SOSC', accent: true },
+        { text: 'Open Source', accent: false },
+        { text: 'Governance', accent: false },
+        { text: 'Full-Stack', accent: false },
+        { text: 'AI / ML', accent: false },
+        { text: 'Proof of Work', accent: false },
+        { text: 'Campus Tools', accent: false },
+        { text: 'Code Review', accent: false }
+      ];
+
+      function launchPhysicsPlayground() {
+        if (physRunning) return;
+        physRunning = true;
+        physicsOverlay.classList.add('active');
+        physicsOverlay.setAttribute('aria-hidden', 'false');
+        physicsStage.innerHTML = '';
+        physBodies = [];
+
+        const vw = window.innerWidth;
+
+        blockLabels.forEach((item, idx) => {
+          const el = document.createElement('div');
+          el.className = `phys-block ${item.accent ? 'accent' : ''}`.trim();
+          el.textContent = item.text;
+          physicsStage.appendChild(el);
+
+          const rect = el.getBoundingClientRect();
+          const body = {
+            el,
+            x: Math.max(20, Math.min(vw - rect.width - 20, (vw / 2) + (Math.random() - 0.5) * 380)),
+            y: 70 + idx * 28,
+            vx: (Math.random() - 0.5) * 9,
+            vy: (Math.random() - 0.5) * 4,
+            w: rect.width,
+            h: rect.height
+          };
+
+          el.addEventListener('pointerdown', (e) => {
+            draggedBody = body;
+            dragOffset.x = e.clientX - body.x;
+            dragOffset.y = e.clientY - body.y;
+            lastDragPos = { x: e.clientX, y: e.clientY };
+            el.setPointerCapture(e.pointerId);
+          });
+
+          physBodies.push(body);
+        });
+
+        requestAnimationFrame(stepPhysics);
+      }
+
+      window.addEventListener('pointermove', (e) => {
+        if (!draggedBody) return;
+        draggedBody.vx = (e.clientX - lastDragPos.x) * 0.8;
+        draggedBody.vy = (e.clientY - lastDragPos.y) * 0.8;
+        draggedBody.x = e.clientX - dragOffset.x;
+        draggedBody.y = e.clientY - dragOffset.y;
+        lastDragPos = { x: e.clientX, y: e.clientY };
+      });
+
+      window.addEventListener('pointerup', () => {
+        draggedBody = null;
+      });
+
+      function stepPhysics() {
+        if (!physRunning) return;
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const gravity = 0.52;
+        const bounce = 0.72;
+        const friction = 0.985;
+
+        physBodies.forEach((b) => {
+          if (b !== draggedBody) {
+            b.vy += gravity;
+            b.x += b.vx;
+            b.y += b.vy;
+            b.vx *= friction;
+
+            // Floor & ceiling
+            if (b.y + b.h > vh) {
+              b.y = vh - b.h;
+              b.vy *= -bounce;
+            } else if (b.y < 0) {
+              b.y = 0;
+              b.vy *= -bounce;
+            }
+
+            // Left & right walls
+            if (b.x + b.w > vw) {
+              b.x = vw - b.w;
+              b.vx *= -bounce;
+            } else if (b.x < 0) {
+              b.x = 0;
+              b.vx *= -bounce;
+            }
+          }
+
+          b.el.style.transform = `translate3d(${b.x.toFixed(1)}px, ${b.y.toFixed(1)}px, 0)`;
+        });
+
+        requestAnimationFrame(stepPhysics);
+      }
+
+      function resetPhysicsPlayground() {
+        physRunning = false;
+        draggedBody = null;
+        physicsOverlay.classList.remove('active');
+        physicsOverlay.setAttribute('aria-hidden', 'true');
+        physicsStage.innerHTML = '';
+      }
+
+      btnBreakGravity.addEventListener('click', launchPhysicsPlayground);
+      btnResetPhysics.addEventListener('click', resetPhysicsPlayground);
+
+      /* ======================================================================
+         8. BOOTSTRAP ON WINDOW LOAD
+         ====================================================================== */
+      window.addEventListener('resize', resize3DCanvas);
+
+      window.onload = function () {
+        resize3DCanvas();
+        requestAnimationFrame(render3DTree);
+      };
+    })();
+  </script>
 </body>
 </html>
