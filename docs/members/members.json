@@ -30,7 +30,22 @@
     "isTemplate": false
   },
   {
-    "name": "Ciddhartha Kumam",
+    "name": "Morison Haobam",
+    "github": "Player12356",
+    "role": "Contributor",
+    "track": "Frontend & Web",
+    "year": "B.Tech ECE",
+    "tagline": "Building open-source projects and learning web development at NIT Manipur.",
+    "tags": [
+      "HTML",
+      "CSS",
+      "Git"
+    ],
+    "folder": "members/Player12356/index.html",
+    "isTemplate": false
+  },
+  {
+    "name": "[Your Name Here]",
     "github": "template-frontend",
     "role": "Starter Template — Frontend",
     "track": "Frontend & Web",
