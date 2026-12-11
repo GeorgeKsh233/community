@@ -30,19 +30,20 @@
     "isTemplate": false
   },
   {
-    "name": "[Your Name Here]",
-    "github": "template-frontend",
+    "name": "[George Kshetrimayum]",
+    "github": "GeorgeKsh233",
     "role": "Starter Template — Frontend",
     "track": "Frontend & Web",
-    "year": "Open Slot",
-    "tagline": "Copy members/_template/ into members/<your-github>/ to claim your branch on the tree!",
+    "year": "B.tech CSE",
+    "tagline": "Web building starter",
     "tags": [
       "HTML",
       "CSS",
-      "UI"
+      "UI",
+      "Git"
     ],
-    "folder": "members/_template/index.html",
-    "isTemplate": true
+    "folder": "members/GeorgeKsh233/index.html",
+    "isTemplate": false
   },
   {
     "name": "[Your Name Here]",
